@@ -8,7 +8,7 @@ year = str(datetime.datetime.now().year)
 project = 'stratapy'
 copyright = f'{year}, Jack Lee Smith, Christina Antoniou, Ruaridh Alexander'
 author = 'Jack Lee Smith, Christina Antoniou, Ruaridh Alexander'
-release = '1.0.1'
+release = '1.0.2.dev0'
 
 # -- General configuration ---------------------------------------------------
 
