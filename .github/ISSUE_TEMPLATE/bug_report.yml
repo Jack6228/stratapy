@@ -1,0 +1,52 @@
+name: Bug Report
+description: File a bug report to help us improve
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the fields below to help us reproduce and resolve the issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+      placeholder: Describe what happened...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Steps to Reproduce
+      description: Explain how to trigger the issue step-by-step.
+      placeholder: |
+        1. Load file `xyz.csv`
+        2. Create a log with these parameters
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs-screenshots
+    attributes:
+      label: Screenshots or Logs
+      description: Paste terminal output, error logs, or drag-and-drop screenshots here.
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / Environment
+      description: Please provide the version of stratapy, Python and any other relevant environment details.
+      placeholder: e.g., stratapy v1.0.1 on Python v3.13 on Windows 11

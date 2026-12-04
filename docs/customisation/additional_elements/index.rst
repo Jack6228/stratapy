@@ -12,41 +12,43 @@ Additional functionality can be added to your stratigraphic logs using the metho
 
 They enable rapid enhancement of your logs with commonly used features without needing to manually create and position additional axes or elements, such as chronostratigraphy from the International Commission on Stratigraphy, which automatically aligns with your log's age range.
 
-.. grid:: 2
+.. grid:: 1 1 2 2
+   :gutter: 4
 
-     .. grid-item-card:: Chronostratigraphy
-        :link: chronostratigraphy.html
-        :link-type: url
+   .. grid-item-card:: Chronostratigraphy
+      :link: chronostratigraphy
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-         Add chronostratigraphy to your logs
+      Add chronostratigraphy to your logs
 
-     .. grid-item-card:: Sample Locations
-        :link: sample_locations.html
-        :link-type: url
+   .. grid-item-card:: Sample Locations
+      :link: sample_locations
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-         Mark sample locations on the y-axis
+      Mark sample locations on the y-axis
 
-.. grid:: 2
+   .. grid-item-card:: Text Labels
+      :link: text_labels
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-     .. grid-item-card:: Text Labels
-        :link: text_labels.html
-        :link-type: url
-   
-         Add custom text labels to your logs
+      Add custom text labels to your logs
 
-     .. grid-item-card:: Twin Y-Axis
-        :link: twin_y_axis.html
-        :link-type: url
+   .. grid-item-card:: Twin Y-Axis
+      :link: twin_y_axis
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-         Add a secondary y-axis to your logs
-
-.. grid:: 2
+      Add a secondary y-axis to your logs
 
    .. grid-item-card:: Trend Arrows
-      :link: trends.html
-      :link-type: url
-   
-       Use arrows to indicate trends on your logs
+      :link: trends
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
+
+      Use arrows to indicate trends on your logs
 
 .. toctree::
    :maxdepth: 1

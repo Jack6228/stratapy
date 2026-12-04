@@ -32,25 +32,29 @@ Two built-in functions enable the contents of all logs to be placed into a singl
    
 ..    Example of a custom figure layout with stratigraphic logs and additional data
 
-.. grid:: 3
+.. grid:: 1 1 3 3
+   :gutter: 3
 
-     .. grid-item-card:: Correlated Logs
-        :link: correlated_logs.html
-        :link-type: url
-   
-        Vertically align multiple logs with a shared legend
+   .. grid-item-card:: Correlated Logs
+      :link: correlated_logs
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-     .. grid-item-card:: Multiple Logs
-        :link: multi_fig.html
-        :link-type: url
+      Vertically align multiple logs with a shared legend
 
-        Plot multiple logs in one figure with a shared legend
+   .. grid-item-card:: Multiple Logs
+      :link: multi_fig
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-     .. grid-item-card:: Custom Layouts
-        :link: custom_figure_layouts.html
-        :link-type: url
-       
-        Use Matplotlib to create bespoke figure layouts with logs and other data
+      Plot multiple logs in one figure with a shared legend
+
+   .. grid-item-card:: Custom Layouts
+      :link: custom_figure_layouts
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
+     
+      Use Matplotlib to create bespoke figure layouts with logs and other data
 
 .. toctree::
    :maxdepth: 1

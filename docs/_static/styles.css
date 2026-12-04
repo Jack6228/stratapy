@@ -1,277 +1,813 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+/* ==========================================================================
+   1. FONT IMPORTS & CSS VARIABLES
+   ========================================================================== */
 
-/* --- Variables and Imports --- */
+/* Combined Google Fonts Import (Inter, Plus Jakarta Sans, Caesar Dressing, Young Serif, Lora) */
+@import url('https://fonts.googleapis.com/css2?family=Caesar+Dressing&family=Inter:wght@400;500;600&family=Lora:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Young+Serif&display=swap');
+
+/* Google Material Icons */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0');
+
 :root {
-    --light: #F0EEEC;
-    --dark: #3C4750;
-    --medium: #F8F8F8;
-    --primary-accent: #E9800A;
-    --secondary-accent: #FCB001;
-    --text-color: #0e7366;
-    --text-inactive: #787878;
+    /* Backgrounds */
+    --bg-light: #FDFBFB;
+    --bg-page: #F6F4F0;
+    --card-bg: #FFFFFF;
+    --code-bg: #1E1E24;
 
-    /* Colour of tabs in tab-set entries */
-    --sd-color-tabs-label-active: var(--primary-accent);
-    /* var(--secondary-accent); */
-    --sd-color-tabs-underline-active: var(--text-color);
-    --sd-color-tabs-label-hover: var(--text-color);
-    --sd-color-tabs-underline-hover: darkslategray;
-    --sd-color-tabs-label-inactive: var(--text-inactive);
-    --sd-color-tabs-underline-inactive: transparent;
-}    
+    /* Text Colors */
+    --text-main: #333333;
+    --text-muted: #555555;
+    --text-dark: #181E21;
 
-/* --- Global and Typography --- */
+    /* Brand Colors */
+    --brand-orange: #E9800A;
+    --brand-red: #787878;
+    --brand-dark-red: #FCB001;
+    --brand-highlight: #FFE5A3;
+
+    /* Borders & Shadows */
+    --border-color: rgba(0, 0, 0, 0.15);
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    /* Added missing variable definition */
+}
+
+
+/* ==========================================================================
+   2. BASE & TYPOGRAPHY
+   ========================================================================== */
+
+/* Merged duplicate body rules */
 body {
-    font-family: 'Open Sans', sans-serif;
-    background: var(--light);
-    color: var(--dark);
+    margin: 0;
+    background-color: var(--bg-page);
+    /* Overrode var(--bg-light) from earlier rule */
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Page headers */
-h1, h2, h3, h4, h5, h6 {
-    font-family: 'Figtree', sans-serif;
-    color: var(--primary-accent);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--brand-dark-red);
+    font-weight: 700;
 }
 
-/* Normal Paragraph Text */
-p, .rst-content {
-    color: #333;
+/* Custom gradient horizontal rule */
+hr.docutils {
+    position: relative;
+    height: 2.5px;
+    margin: 2rem 0;
+    border: none;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--brand-orange) 0%, var(--brand-dark-red) 50%, var(--brand-orange) 100%);
+    overflow: visible;
 }
 
-/* Subheadings / Captions */
-.caption-text, span.caption-text {
-    color: var(--primary-accent);
+/* Figure caption formatting */
+figcaption,
+figcaption .caption-text,
+figcaption .caption-text .caption-number {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: normal !important;
 }
 
-/* Rubric should look like h1 */
-.rubric {
-    font-family: 'Figtree', sans-serif;
-    font-size: 150%;
-    font-weight: bold;
-    color: var(--primary-accent);
-    margin-top: 1em;
-    margin-bottom: 0.5em;
+/* Hides default Sphinx H1 on landing page while keeping it in the nav tree */
+.hero-title-hidden h1,
+div.section > h1:first-child.hero-title-hidden {
+    display: none;
+    visibility: hidden;
+    height: 0;
+    margin: 0;
 }
 
-/* Highlighted search term */
-.highlighted {
-    background: var(--secondary-accent);
-    color: #333;
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+
+/* Main Hero Wrapper */
+.hero-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3.5rem 1.5rem 1.5rem;
+    text-align: center;
+    border-radius: 10px;
+    background-image: radial-gradient(125% 125% at 50% 90%, var(--bg-light) 40%, #e0a237 100%);
+    background-size: 100% 100%;
+    overflow: hidden;
 }
 
-/* Left border of epigraphs */
-.epigraph {
-    border-left: 4px solid var(--primary-accent);
-    padding-left: 1em;
-    margin-left: 0;
-    color: var(--dark);
+/* Inner Content Container */
+.hero-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 950px;
+    margin: 0 auto;
 }
 
-/* Code blocks */
-.rst-content code, .rst-content tt {
-    background: var(--light);
-    color: var(--dark);
+/* --- Animated Background Glow Orbs --- */
+.hero-glow {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 900px;
+    height: 380px;
+    pointer-events: none;
+    z-index: 0;
 }
 
-/* Sphinx-Design tab text font */
-.sd-tab-set > label {
-    font-family: 'Figtree', sans-serif;
-    font-size: medium;
-    font-weight: bold;
+/* Center Red Orb */
+.hero-glow::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 49, 30, 0.28) 0%, rgba(224, 49, 30, 0) 75%);
+    filter: blur(50px);
+    animation: glowPulse 6s ease-in-out infinite alternate;
 }
 
-/* --- ReadTheDocs Theme Overrides (Sidebar & Nav) --- */
-
-/* Set the colour of the home icon in wy-breadcrumbs */
-.wy-breadcrumbs a.icon-home {
-    color: var(--primary-accent);
+/* Right Orange Orb */
+.hero-glow::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 60%;
+    width: 320px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(129, 5, 5, 0.32) 0%, rgba(255, 107, 53, 0) 70%);
+    filter: blur(45px);
+    animation: floatSlow 8s ease-in-out infinite alternate;
 }
-/* Replace breadcrumb home icon (RTD theme) */
-.wy-breadcrumbs a.icon-home::before {
+
+/* Left Amber Orb */
+.hero-glow-amber {
+    position: absolute;
+    top: 25%;
+    left: 30%;
+    width: 350px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 159, 28, 0.25) 0%, rgba(255, 159, 28, 0) 70%);
+    filter: blur(55px);
+    animation: floatSlow 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes glowPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 1;
+    }
+}
+
+@keyframes floatSlow {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(-100%, 50%);
+    }
+}
+
+/* --- Hero Badge / Pill --- */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: 9999px;
+    background: #fff5f3;
+    border: 1px solid rgba(224, 49, 30, 0.15);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--brand-orange);
+}
+
+/* --- Hero Typography --- */
+.hero-title {
+    margin: 0 0 1rem 0;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text-dark);
+}
+
+.hero-text-gradient {
+    background: linear-gradient(0deg, var(--brand-dark-red) 0%, var(--brand-orange) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-weight: 900;
 }
 
-/* Main content background */
-.wy-nav-content {
-    background: var(--light);
-    max-width: 90%;
+.hero-text-gradient-anim {
+    background: linear-gradient(120deg, var(--brand-red), var(--brand-orange), var(--brand-dark-red));
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    animation: gradientShift 6s ease-in-out infinite;
 }
 
-/* Mobile top header bar (default blue) */
-.wy-nav-top {
-    background: var(--dark) !important;   /* pick your color */
-    color: #fff;
+.hero-subtitle {
+    max-width: 720px;
+    margin: 0 0 1.5rem 0;
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    line-height: 1.55;
+    color: var(--text-main);
 }
 
-/* Optional: hamburger + home icon color */
-.wy-nav-top a,
-.wy-nav-top i {
-    color: #fff !important;
+.hero-subtitle strong {
+    color: var(--text-dark);
+    font-weight: 700;
 }
 
-/* Sidebar toctree captions */
-.wy-menu-vertical .caption-text,
-.wy-menu-vertical p.caption {
-    font-family: 'Figtree', sans-serif;
+/* --- Static Hero Features Bar --- */
+.hero-features {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 9999px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(12px);
 }
 
-/* Toctree captions printed in page content */
-.toctree-wrapper .caption-text,
-.rst-content .toctree-wrapper p.caption {
-    font-family: 'Figtree', sans-serif;
+.hero-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: -0.01em;
 }
 
-/* Sidebar background */
-.wy-nav-side, .wy-menu-vertical {
-    background: var(--dark);
+.hero-feature-divider {
+    width: 1px;
+    height: 16px;
+    background-color: var(--border-color);
 }
 
-/* Upper left logo box */
-.wy-side-nav-search {
-    background: var(--secondary-accent);
-    color: var(--dark);
+.material-symbols-outlined.hero-feature-icon {
+    font-size: 1.15rem;
+    color: var(--brand-orange);
+    flex-shrink: 0;
+    user-select: none;
+    transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.wy-menu-vertical a:hover {
-    color: var(--dark);
-    background: var(--secondary-accent);
+.material-symbols-outlined.hero-feature-icon:hover {
+    color: var(--brand-dark-red);
+    transform: scale(1.05);
 }
 
-.wy-menu-vertical li.current > a {
-    /* Text color */
-    background: var(--light);
+/* --- Animated Hero Features Bar --- */
+.hero-features-anim {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Sidebar section headings */
-.wy-menu-vertical header, .wy-menu-vertical .caption-text {
-    color: var(--primary-accent);
+.hero-features-anim::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -0.5rem;
+    border-radius: inherit;
+    background: linear-gradient(120deg, var(--brand-red), var(--brand-orange), #ff4d4d, var(--brand-dark-red));
+    background-size: 200% 200%;
+    filter: blur(1rem);
+    opacity: 0.7;
+    animation: gradientShift 6s ease-in-out infinite;
+    transition: opacity 0.3s ease;
 }
 
-/* --- Admonitions (Notes, Warnings, etc.) --- */
-
-/* Default Admonition styling - Fallback/General */
-.admonition, .note, .attention, .warning, .seealso {
-    background: #f7f7f7;
-    border-left: 4px solid var(--primary-accent);
+.hero-features-anim::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background-color: rgba(255, 255, 255, 0.8);
+    transition: background 0.4s ease, background-color 0.4s ease;
 }
 
-/* Apply rounded styling to ALL Admonition box types */
-.admonition, .note, .attention, .warning, .seealso, .danger, .tip, .hint, .important, .caution {
-    color: var(--dark);
-    border-radius: 10px; /* Apply rounded corners */
-    border: 0;
+.hero-features-anim:hover::before {
+    opacity: 0.9;
 }
 
-/* Specific styling for all admonition title bars */
-/* Targets all boxes that should have the custom rounded title bar look */
-.admonition.note .admonition-title,
-.note .admonition-title,
-.admonition.attention .admonition-title,
-.attention .admonition-title,
-.admonition.warning .admonition-title,
-.warning .admonition-title,
-.admonition.seealso .admonition-title,
-.seealso .admonition-title,
-.tip .admonition-title {
-    color: var(--dark);
-    font-family: 'Figtree', sans-serif;
-    border-top-right-radius: 10px;
-    border-top-left-radius: 10px;
+.hero-features-anim:hover::after {
+    background: linear-gradient(120deg, var(--brand-red), var(--brand-orange), #ff4d4d, var(--brand-dark-red));
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease-in-out infinite;
 }
 
-/* Background for specific types of admonitions */
-.admonition.note, .note {
-    background: var(--medium);
-}
-.admonition.attention, .attention {
-    background: var(--medium);
-    /* border: 2px solid red; */
-}
-
-/* Title bar background for specific types */
-.admonition.note .admonition-title,
-.note .admonition-title {
-    background: var(--secondary-accent); /* Note title bar color */
-}
-.admonition.attention .admonition-title,
-.attention .admonition-title {
-    color: white;
-    background: red; /* Attention title bar color */
+.hero-action-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: -0.01em;
+    transition: color 0.3s ease;
 }
 
-
-/* --- SD Cards and Tab Sections --- */
-
-/* Custom card appearance */
-.sd-card {
-    background: var(--medium);
-    border: 2px solid var(--primary-accent);
-    border-radius: 10px;
-    padding-left: .5rem;
-    transition: ease-in-out 0.3s;
+.material-symbols-outlined.hero-action-icon {
+    font-size: 1.15rem;
+    color: var(--brand-red);
+    flex-shrink: 0;
+    user-select: none;
+    transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.sd-card:hover {
-    background-color: var(--light);
-    border-color: var(--dark);
+.hero-features-anim:hover .hero-action-item {
+    color: #ffffff;
 }
 
-.sd-card-title {
-    font-family: 'Figtree', sans-serif;
-    font-weight: bold;
-    color: var(--text-color);
-    font-size: larger;
-}
-.sd-card-text {
-    color: var(--dark);
-    font-size: medium;
+.hero-features-anim:hover .hero-action-icon {
+    color: #ffffff;
+    transform: scale(1.1);
 }
 
-/* Style the tab labels */
-.sd-tab-set > label {
-    padding-top: 0;
-    transition: ease-in-out 0.2s;
+/* Unified keyframe for 200% background gradient shifts */
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
 }
 
-/* Style the tab content area */
-.sd-tab-content {
-    background: var(--medium);
-    border-radius: 0 0 8px 8px;
-    padding: 1em 1.5em;
-    color: var(--dark);
+/* --- Feature Icons (SVG & Material Symbols) --- */
+.feature-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--brand-orange);
+    flex-shrink: 0;
 }
 
-/* --- Tables --- */
-
-/* Table header */
-.rst-content table.docutils th {
-    background: var(--primary-accent);
-    color: #fff;
+/* Merged duplicate .material-symbols-outlined.feature-icon rules */
+.material-symbols-outlined.feature-icon {
+    position: relative;
+    z-index: 1;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    background: var(--card-bg, #ffffff);
+    /* Masks timeline line behind icon */
+    flex-shrink: 0;
+    user-select: none;
+    transition: transform 0.2s ease, color 0.2s ease;
 }
 
-/* Table row */
-.rst-content table.docutils td {
-    background: #fff;
-    color: #333;
+/* --- Inline Feature Layout --- */
+.feature-inline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
 }
 
-/* --- Buttons --- */
+.feature-inline-item:last-child {
+    margin-bottom: 0;
+}
 
-/* Custom button styling for download links */
-a.download {
-    background: var(--primary-accent);
-    color: #fff;
-    border: 2px solid transparent;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    text-decoration: none;
+.feature-inline-title {
+    margin-right: 2rem;
+    font-size: 125%;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.feature-inline-title-main {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brand-red);
+}
+
+.feature-content {
+    flex-grow: 1;
+    margin: 0 !important;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+/* --- 3-Column Feature Grid Layout --- */
+.feature-row {
+    display: grid;
+    grid-template-columns: auto 210px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.feature-col-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.5rem;
+}
+
+.feature-col-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.feature-col-content {
+    margin: 0 !important;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+
+/* ==========================================================================
+   5. NAVIGATION CARDS & BUTTONS
+   ========================================================================== */
+
+.nav-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 2px solid transparent !important;
+    background-image: repeating-radial-gradient(circle at 0 0, rgba(0, 0, 0, 0.06) 0 0.7px, transparent 0.7px 6px);
+    background-size: 100% 100%;
+    mix-blend-mode: multiply;
+    transition: all 0.3s ease;
+}
+
+.nav-card:hover {
+    border-color: var(--brand-red) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(139, 21, 34, 0.08) !important;
+}
+
+.nav-card .sd-card-title {
     display: inline-block;
-    transition: background 0.3s, color 0.3s, border-color 0.3s;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--brand-red);
+    background-color: rgba(139, 21, 34, 0.1);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    box-sizing: border-box;
 }
-a.download:hover {
-    background: var(--secondary-accent);
-    color: var(--dark);
-    border-color: var(--primary-accent);
+
+.nav-card .sd-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-card-btn {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-color: var(--brand-red);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.nav-card .nav-card-btn {
+    display: block;
+    margin-top: auto;
+}
+
+.nav-card-btn::after {
+    content: "\f061";
+    font-family: 'FontAwesome';
+    position: absolute;
+    top: 50%;
+    right: 1.5rem;
+    transform: translateY(-50%);
+    margin-right: 10px;
+    color: var(--brand-red);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.nav-card:hover .nav-card-btn {
+    background-color: transparent;
+    color: var(--brand-red);
+    border-color: var(--brand-red);
+}
+
+.nav-card:hover .nav-card-btn::after {
+    margin-right: 0;
+    color: var(--brand-red);
+    opacity: 1;
+}
+
+/* Card Utility Modifiers */
+.arrow-action::after {
+    content: "\00A0➜";
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    font-size: 1.2rem;
+    color: var(--brand-red);
+}
+
+.blob-hover:hover {
+    background-color: rgba(255, 229, 163, 0.1);
+}
+
+/* ==========================================================================
+   7. SPHINX, RTD THEME & EXTENSION OVERRIDES
+   (Note: Class names in this section are auto-generated by Sphinx/RTD)
+   ========================================================================== */
+
+/* --- ReadTheDocs (RTD) Sidebar & Layout --- */
+.wy-side-nav-search {
+    background-color: var(--brand-dark-red) !important;
+}
+
+.wy-breadcrumbs a.icon-home {
+    color: var(--brand-red);
+}
+
+.wy-nav-content {
+    max-width: 100%;
+}
+
+.wy-menu-vertical p.caption {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase;
+    color: var(--brand-highlight) !important;
+}
+
+/* --- Sphinx Design (SD) Components --- */
+.sd-card {
+    border-radius: 12px !important;
+    transform: none !important;
+}
+
+.sd-tab-content {
+    padding: 1em 1.5em;
+    margin-bottom: 2rem;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid #dfdfdf;
+    border-top: none;
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+/* --- Code Highlight Blocks --- */
+div[class^="highlight-"] {
+    max-width: 1000px;
+    margin: 1.5rem 0;
+    border-radius: 6px;
+    border: 1px solid var(--brand-dark-red) !important;
+    background-color: #F5F5F5 !important;
+    overflow: hidden;
+}
+
+div[class^="highlight-"] > div.highlight {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background-color: transparent !important;
+}
+
+div[class^="highlight-"] pre {
+    padding: 1rem;
+    margin: 0 !important;
+    border: none !important;
+    background-color: transparent !important;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    color: #333333 !important;
+    overflow-x: auto;
+}
+
+/* --- Citations / References --- */
+.citation,
+.citation p {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    text-indent: 0 !important;
+}
+
+.citation .label,
+.citation .backrefs {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   8. ADMONITIONS (Shibuya-Style Ported to RTD)
+   ========================================================================== */
+
+.rst-content .admonition {
+    padding: 1rem !important;
+    margin-bottom: 1.5rem !important;
+    border: none !important;
+    border-left: 4px solid #54aeff !important;
+    border-radius: 4px !important;
+    background-color: #fafbfc !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.rst-content .admonition .admonition-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    margin: 0 0 0.5rem 0 !important;
+    border: none !important;
+    background: transparent !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    color: #0969da !important;
+}
+
+.rst-content .admonition .admonition-title::before {
+    font-family: 'FontAwesome';
+    font-size: 1.1em;
+    font-weight: normal;
+}
+
+.rst-content .admonition p.last,
+.rst-content .admonition p:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Note & Info */
+.rst-content .admonition.note,
+.rst-content .admonition.info {
+    border-left-color: #3b82f6 !important;
+    background-color: #eff6ff !important;
+}
+
+.rst-content .admonition.note .admonition-title,
+.rst-content .admonition.info .admonition-title {
+    color: #2563eb !important;
+}
+
+.rst-content .admonition.note .admonition-title::before,
+.rst-content .admonition.info .admonition-title::before {
+    content: "\f05a";
+}
+
+/* Tip, Hint & Important */
+.rst-content .admonition.tip,
+.rst-content .admonition.hint,
+.rst-content .admonition.important {
+    border-left-color: #10b981 !important;
+    background-color: #ecfdf5 !important;
+}
+
+.rst-content .admonition.tip .admonition-title,
+.rst-content .admonition.hint .admonition-title,
+.rst-content .admonition.important .admonition-title {
+    color: #059669 !important;
+}
+
+.rst-content .admonition.tip .admonition-title::before,
+.rst-content .admonition.hint .admonition-title::before {
+    content: "\f0eb";
+}
+
+.rst-content .admonition.important .admonition-title::before {
+    content: "\f058";
+}
+
+/* Warning & Attention */
+.rst-content .admonition.warning,
+.rst-content .admonition.attention {
+    border-left-color: #f59e0b !important;
+    background-color: #fffbeb !important;
+}
+
+.rst-content .admonition.warning .admonition-title,
+.rst-content .admonition.attention .admonition-title {
+    color: #d97706 !important;
+}
+
+.rst-content .admonition.warning .admonition-title::before,
+.rst-content .admonition.attention .admonition-title::before {
+    content: "\f071";
+}
+
+/* Danger & Error (Brand Red) */
+.rst-content .admonition.danger,
+.rst-content .admonition.error {
+    border-left-color: var(--brand-red) !important;
+    background-color: #FDF7F7 !important;
+}
+
+.rst-content .admonition.danger .admonition-title,
+.rst-content .admonition.error .admonition-title {
+    color: var(--brand-dark-red) !important;
+}
+
+.rst-content .admonition.danger .admonition-title::before,
+.rst-content .admonition.error .admonition-title::before {
+    content: "\f06a";
+}
+
+
+/* ==========================================================================
+   9. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 640px) {
+
+    /* Hero Adjustments */
+    .hero-section {
+        padding-top: 2rem;
+    }
+
+    .hero-features,
+    .hero-features-anim {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+        border-radius: 12px;
+    }
+
+    .hero-feature-divider {
+        display: none;
+    }
+
+    /* 3-Column Feature Row Mobile Stacking */
+    .feature-row {
+        grid-template-columns: auto 1fr;
+        gap: 0.75rem;
+    }
+
+    .feature-col-title {
+        grid-column: 2 / 3;
+    }
+
+    .feature-col-content {
+        grid-column: 1 / -1;
+        padding-left: calc(1.15rem + 0.75rem);
+    }
 }

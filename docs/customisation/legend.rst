@@ -141,7 +141,7 @@ This function accepts a list of stratapy-formatted input files and will create a
 Legends in Multi-Log Figures
 ----------------------------
 
-See :doc:`/customisation/advanced_plotting/index` for full details on creating multi-log figures. In short, ``multi_fig()`` and ``correlated_logs()`` merge all logs into one shared legend, with the order of entries again based chronologically, but based on the ...
+See :doc:`/customisation/advanced_plotting/index` for full details on creating multi-log figures. In short, ``multi_fig()`` and ``correlated_logs()`` merge all logs into one shared legend.
 
 Both functions accept the same legend keyword arguments as above, allowing full control over the shared legend appearance.
 

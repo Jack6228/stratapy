@@ -1,11 +1,12 @@
-import os, sys
-# Add path to the package
-sys.path.insert(0, os.path.abspath('../'))
+# Point to the source code directory
+import os, sys, datetime
+sys.path.insert(0, os.path.abspath('../src'))
 
 # -- Project information -----------------------------------------------------
 
+year = str(datetime.datetime.now().year)
 project = 'stratapy'
-copyright = '2026, Jack Lee Smith, Christina Antoniou, Ruaridh Alexander'
+copyright = f'{year}, Jack Lee Smith, Christina Antoniou, Ruaridh Alexander'
 author = 'Jack Lee Smith, Christina Antoniou, Ruaridh Alexander'
 release = '1.0.1'
 
@@ -13,7 +14,6 @@ release = '1.0.1'
 
 extensions = [
     'sphinx.ext.autodoc',  # Pulls docstrings from code
-    # 'sphinx.ext.viewcode', # Adds links to source code
     'sphinx.ext.napoleon', # Supports Google/NumPy docstring styles
     'sphinx_design',
 ]
@@ -37,5 +37,5 @@ html_sidebars = {
 }
 html_static_path = ['_static']
 html_css_files = ['styles.css']
-html_favicon = '_static/stratapy_icon.png'  # Favicon file
+html_favicon = '_static/stratapy.ico'  # Favicon file
 #html_extra_path = ['examples'] # Include CSV files in the build

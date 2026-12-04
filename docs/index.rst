@@ -1,54 +1,83 @@
-stratapy Documentation
-======================
+.. title:: Home
+
+.. raw:: html
+
+   <section class="hero-section" style="margin-bottom: 2rem;">
+      <div class="hero-glow" aria-hidden="true">
+         <div class="hero-glow-amber"></div>
+      </div>
+
+      <div class="hero-container">
+         <h1 class="hero-title">
+            <span class="hero-text-gradient-anim">stratapy</span> Docs
+         </h1>
+
+         <p class="hero-subtitle">
+            A Python package for producing high-quality, publication-ready stratigraphic logs from simple input files.
+         </p>
+
+         <div class="hero-features">
+         <div class="hero-feature-item">
+               <span class="material-symbols-outlined hero-feature-icon" style="margin-top: 0.1rem;">terminal</span>
+               <span>pip install stratapy</span>
+            </div>
+         </div>
+      </div>
+
+      <br><br>
+
+   </section>
 
 stratapy is a Python package which enables quick generation and easy visualisation of sedimentary logs (i.e. cores or stratigraphic sections) using stratigraphic data across multiple disciplines. It uses simple excel/csv/txt input files to plot stratigraphic columns, ideal for non-programmers. This package enables geoscientists to efficiently document, analyse, and interpret geological layers at both macro- and micro-scales for research purposes.
 
 The buttons below will take you to the main sections of the documentation, including a quick tutorial to get you started, a customisation guide to show you how to adjust any aspect of your logs, and a reference section with examples for inspiration.
 
-Quick Links
------------
+.. grid:: 1 1 3 3
+   :gutter: 3
 
-.. grid:: 2
+   .. grid-item-card:: What is stratapy?
+      :link: getting_started/what_is_stratapy
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-     .. grid-item-card:: What is stratapy?
-        :link: getting_started/what_is_stratapy.html
-        :link-type: url
+      Learn what stratapy can do and how it works
 
-        Learn what stratapy can do and how it works
+   .. grid-item-card:: Installation
+      :link: getting_started/installation/index
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-     .. grid-item-card:: Installation
-        :link: getting_started/installation/index.html
-        :link-type: url
+      Install stratapy from scratch
 
-        Install stratapy from scratch
+   .. grid-item-card:: Tutorial
+      :link: getting_started/tutorial/index
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-.. grid:: 2
+      From zero to your first figure
 
-     .. grid-item-card:: Tutorial
-        :link: getting_started/tutorial/index.html
-        :link-type: url
+   .. grid-item-card:: Customisation How-to's
+      :link: customisation/customisation_options
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-        From zero to your first figure
+      How to customise any aspect of a log
 
-     .. grid-item-card:: Customisation How-to's
-        :link: customisation/customisation_options.html
-        :link-type: url
+   .. grid-item-card:: Gallery
+      :link: reference/gallery
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-        How to customise any aspect of a log
+      See examples & get inspiration
 
-.. grid:: 2
+   .. grid-item-card:: API Reference
+      :link: reference/api_reference/index
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-    .. grid-item-card:: Gallery
-       :link: reference/gallery.html
-       :link-type: url
+      Full details of all functions
 
-       See examples & get inspiration
-
-    .. grid-item-card:: API Reference
-        :link: reference/api_reference/index.html
-        :link-type: url
-
-        Full details of all functions
+----
 
 .. tip::
    The documentation is complimented with a Jupyter Notebook, which includes interactive versions of the examples and tutorials. You can `download the notebook here <https://github.com/Jack6228/stratapy/blob/main/examples/Tutorial.ipynb>`_, or `use it online through Google Colab <https://colab.research.google.com/github/Jack6228/stratapy/blob/main/examples/Tutorial.ipynb>`_ (more details about Colab :doc:`here <getting_started/installation/online_platforms>`).
@@ -56,15 +85,11 @@ Quick Links
 Citing stratapy
 ---------------
 
-:octicon:`cross-reference` If you use stratapy in your research, to create figures, or for any other purpose, please cite the package using the following:
+If you use stratapy in your research, to create figures, or for any other purpose, please cite the following publication:
 
 .. epigraph::
 
-   Smith J.L., Antoniou, C., Alexander, R. Stratapy: a tool for automated stratigraphic log visualisation. Sci Rep (2026). https://doi.org/10.1038/s41598-026-58501-2
-
-.. image:: https://zenodo.org/badge/DOI/10.1038/s41598-026-58501-2.svg
-   :alt: DOI badge
-   :target: https://doi.org/10.1038/s41598-026-58501-2
+   Smith, J.L., Antoniou, C. & Alexander, R. Stratapy: a tool for automated stratigraphic log visualisation. Sci Rep 16, 28256 (2026). https://doi.org/10.1038/s41598-026-58501-2
 
 .. code-block:: none
 
@@ -92,15 +117,16 @@ Citing stratapy
 .. |Colab| image:: https://colab.research.google.com/assets/colab-badge.svg
    :target: https://colab.research.google.com/github/Jack6228/stratapy/blob/main/examples/ManuscriptFigures.ipynb
 
-.. raw:: html
+.. image:: https://zenodo.org/badge/DOI/10.1038/s41598-026-58501-2.svg
+   :alt: DOI badge
+   :target: https://doi.org/10.1038/s41598-026-58501-2
 
-   <br><br><br>
-
-Table of Contents:
-------------------
+.. Table of Contents:
+.. ------------------
 
 .. toctree::
    :maxdepth: 2
+   :hidden:
    :caption: GETTING STARTED
 
    getting_started/what_is_stratapy
@@ -109,6 +135,7 @@ Table of Contents:
 
 .. toctree::
    :maxdepth: 2
+   :hidden:
    :caption: CUSTOMISATION GUIDE
 
    customisation/customisation_options
@@ -122,6 +149,7 @@ Table of Contents:
 
 .. toctree::
    :maxdepth: 2
+   :hidden:
    :caption: REFERENCE
 
    reference/gallery

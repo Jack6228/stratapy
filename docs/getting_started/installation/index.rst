@@ -9,25 +9,29 @@ stratapy runs in Python, but there are few ways this can be achieved.
 
 - If you **already have Python installed** and are familiar with using it, you can skip to `Installation <installation.html>`__ to install stratapy directly.
 
-.. grid:: 3
+.. grid:: 1 1 3 3
+   :gutter: 3
 
-     .. grid-item-card:: First Time Setup
-        :link: first_time_setup.html
-        :link-type: url
+   .. grid-item-card:: First Time Setup
+      :link: first_time_setup
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-        Install Python and get ready to use stratapy
+      Install Python and get ready to use stratapy
 
-     .. grid-item-card:: Using Online Platforms
-        :link: online_platforms.html
-        :link-type: url
+   .. grid-item-card:: Using Online Platforms
+      :link: online_platforms
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-        Use stratapy online without installing anything 
+      Use stratapy online without installing anything
 
-     .. grid-item-card:: First Time Setup
-        :link: installation.html
-        :link-type: url
+   .. grid-item-card:: Installation
+      :link: installation
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-        How to install stratapy in Python
+      How to install stratapy in Python
 
 .. toctree::
    :maxdepth: 1

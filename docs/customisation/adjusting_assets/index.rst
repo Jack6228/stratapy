@@ -7,33 +7,36 @@ stratapy offers significant flexibility in adjust the lithologies, minerals, and
 - Minerals can be edited or added, customising the shapes, colours, and labels to suit your needs.
 - Our large library of features can be tailored by changing their label or the section of the legend in which they appear. New features can also be created from custom images.
 
-.. grid:: 2
+.. grid:: 1 1 2 2
+   :gutter: 4
 
-     .. grid-item-card:: Lithologies
-        :link: lithologies.html
-        :link-type: url
-   
-        How to adjust existing or add new lithologies
+   .. grid-item-card:: Lithologies
+      :link: lithologies
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-     .. grid-item-card:: Features
-        :link: features.html
-        :link-type: url
-       
-        Customise existing or add new features
+      How to adjust existing or add new lithologies
 
-.. grid:: 2
+   .. grid-item-card:: Features
+      :link: features
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-     .. grid-item-card:: Minerals
-        :link: minerals.html
-        :link-type: url
+      Customise existing or add new features
 
-        Edit or create new mineral symbols
+   .. grid-item-card:: Minerals
+      :link: minerals
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-     .. grid-item-card:: Bed Contacts
-        :link: contacts.html
-        :link-type: url
+      Edit or create new mineral symbols
 
-        Add new bed contact types
+   .. grid-item-card:: Bed Contacts
+      :link: contacts
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
+
+      Add new bed contact types
 
 .. toctree::
    :maxdepth: 1

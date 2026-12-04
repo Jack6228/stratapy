@@ -5,19 +5,22 @@ In stratapy, grain size is represented on the x-axis of a plot. By default, the 
 
 Furthermore, stratapy automatically groups similar grain sizes into brackets for the aforementioned presets, such as 'sand' or 'ash'. This functionality can also be controlled, whether to be removed, or brackets are to be amended or added. See :doc:`grain_axis_brackets` for details and examples on adjusting grain size brackets.
 
-.. grid:: 2
+.. grid:: 1 1 2 2
+   :gutter: 4
 
-     .. grid-item-card:: Grain Size Axis Control
-        :link: grain_axis_values.html
-        :link-type: url
+   .. grid-item-card:: Grain Size Axis Control
+      :link: grain_axis_values
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-        Change grain size axis values and labels
+      Change grain size axis values and labels
 
-     .. grid-item-card:: Grain Size Brackets
-        :link: grain_axis_brackets.html
-        :link-type: url
+   .. grid-item-card:: Grain Size Brackets
+      :link: grain_axis_brackets
+      :link-type: doc
+      :class-card: nav-card blob-hover arrow-action
 
-        Add, remove, or adjust grain size brackets
+      Add, remove, or adjust grain size brackets
 
 .. image:: /_static/reference/axes_custom_ticks_brackets.png
    :alt: Example of multiple grain size axes with different customisations or presets

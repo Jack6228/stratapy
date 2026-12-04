@@ -1,0 +1,38 @@
+[tool.bumpversion]
+current_version = "0.9.1"
+commit = true
+tag = true
+tag_name = "v{new_version}"
+
+# Usage:
+# To increase by a major version:
+#   bump-my-version bump major
+# To increase by a minor version:
+#   bump-my-version bump minor
+# To increase by a patch version:
+#   bump-my-version bump patch
+# Dry run:
+# bump-my-version bump patch --dry-run --verbose
+
+# ---- META ---- #
+[[tool.bumpversion.files]]
+filename = "CITATION.cff"
+search = 'version: {current_version}'
+replace = 'version: {new_version}'
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+# ---- API ---- #
+[[tool.bumpversion.files]]
+filename = "stratapy/__init__.py"
+search = '__version__ = "{current_version}"'
+replace = '__version__ = "{new_version}"'
+
+# ---- DOCS ---- #
+[[tool.bumpversion.files]]
+filename = "docs/conf.py"
+search = "release = '{current_version}'"
+replace = "release = '{new_version}'"
